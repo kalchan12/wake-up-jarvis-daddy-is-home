@@ -1,0 +1,19 @@
+[Unit]
+Description=Background Voice Assistant
+After=network.target pulseaudio.service sound.target
+
+[Service]
+Type=simple
+# Assumes this repository is located correctly, you may need to update this path
+WorkingDirectory=%h/wake up jarvis daddy is home
+Environment="PATH=%h/wake up jarvis daddy is home/venv/bin:/usr/bin:/bin"
+ExecStart=/bin/bash -c 'source venv/bin/activate && python3 voice_assistant.py'
+
+Restart=on-failure
+RestartSec=5
+# Output will go to journalctl -u voice-assistant.service --user
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
