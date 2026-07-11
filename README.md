@@ -34,20 +34,16 @@ To adjust what phrases are captured and what apps open, edit `config.json`. The 
 
 ```json
 {
-    "phrases": [
-        "wake up daddys home",
-        "wake up daddy's home"
-    ],
-    "apps": [
-        "brave-browser",
-        "gnome-terminal",
-        "telegram-desktop",
-        "antigravity"
+    "commands": [
+        {
+            "phrases": ["wake up daddys home", "wake up daddy's home"],
+            "apps": ["brave-browser", "gnome-terminal", "telegram-desktop", "antigravity"]
+        }
     ]
 }
 ```
 
-*Note: The actual `apps` names map directly to command line aliases present in bash (`gnome-terminal`, `code`, `telegram-desktop`, etc).*
+*Note: The `apps` names map directly to command line aliases present in bash (`gnome-terminal`, `code`, `telegram-desktop`, etc).*
 
 ## System Boot Deployment (Optional)
 
