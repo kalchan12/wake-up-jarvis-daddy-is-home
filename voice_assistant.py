@@ -3,6 +3,7 @@ import os
 import sys
 import json
 import queue
+import shlex
 import subprocess
 import threading
 import time
@@ -46,7 +47,7 @@ def launch_apps(apps):
     """Launch the applications listed in the config asynchronously."""
     for app in apps:
         print(f"[Launcher] Starting: {app}")
-        subprocess.Popen(app, shell=True, 
+        subprocess.Popen(shlex.split(app),
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          stdin=subprocess.DEVNULL)
         time.sleep(0.5)
