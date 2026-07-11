@@ -99,7 +99,8 @@ def main():
     print("------------------------------------------------------\n")
     
     try:
-        with sd.RawInputStream(samplerate=samplerate, blocksize=8000, device=None,
+        device = config_data.get("device", None)
+        with sd.RawInputStream(samplerate=samplerate, blocksize=8000, device=device,
                                dtype='int16', channels=1, callback=callback):
             rec = KaldiRecognizer(model, samplerate)
             
