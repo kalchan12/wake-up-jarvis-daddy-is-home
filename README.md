@@ -1,50 +1,32 @@
-# Jarvis Background Voice Assistant
+# React + TypeScript + Vite
 
-A lightweight background voice automation script written for Debain based distro. Using `vosk`, it continuously listens without an internet connection for preset trigger phrases like **"wake up daddys home"**, and spawns terminal applications locally in response.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Prerequisites
+Currently, two official plugins are available:
 
-- Linux system (Debian/Ubuntu/Mint) with standard audio inputs (`pulseaudio`/`alsa`/`pipewire`)
-- Python 3.10+
-- A working microphone
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Installation
+## React Compiler
 
-This codebase uses an automated shell script to download the ~40MB English AI model and install all dependencies:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```bash
-chmod +x setup.sh
-./setup.sh
-```
+## Expanding the Oxlint configuration
 
-## Usage
-
-Once setup completes, spin up the listener from within the virtual environment:
-
-```bash
-source venv/bin/activate
-python3 voice_assistant.py
-```
-
-The terminal will report `Voice Assistant is ALIVE and LISTENING in the background`.
-
-### Adding/Modifying Built-In Commands
-
-To adjust what phrases are captured and what apps open, edit `config.json`. The syntax allows multiple phrasing variants dropping punctuation (like missing apostrophes):
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
 
 ```json
 {
-    "commands": [
-        {
-            "phrases": ["wake up daddys home", "wake up daddy's home"],
-            "apps": ["brave-browser", "gnome-terminal", "telegram-desktop", "antigravity"]
-        }
-    ]
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
 }
 ```
 
-*Note: The `apps` names map directly to command line aliases present in bash (`gnome-terminal`, `code`, `telegram-desktop`, etc).*
-
-## System Boot Deployment (Optional)
-
-We also include a sample `systemd` service (`voice-assistant.service`) configuration so you can boot it silently in the background when logging into your Linux system instead of keeping a bash terminal window open!
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
